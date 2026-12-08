@@ -3,20 +3,15 @@ const root = document.documentElement;
 const body = document.body;
 let last = null;
 
-function inText(iso) {
-  if (!iso) return 'sin hora de reinicio';
+// Sin hora de reinicio = la ventana de 5 h aún no ha empezado.
+function waitText(iso) {
   const m = Math.max(0, Math.round((new Date(iso) - Date.now()) / 60000));
-  return m < 60 ? `vuelve en ${m}m` : `vuelve en ${Math.floor(m / 60)}h ${m % 60}m`;
+  return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`;
 }
-function dayText(iso) {
-  return iso ? new Date(iso).toLocaleString('es', { weekday: 'short', hour: '2-digit', minute: '2-digit' }).replace(',', '') : '';
+function rows(k1, v1 = '', k2 = '', v2 = '') {
+  $('k1').textContent = k1; $('v1').textContent = v1;
+  $('k2').textContent = k2; $('v2').textContent = v2;
 }
-function line(el, color, ...parts) {
-  const dot = document.createElement('i');
-  dot.className = 'dot'; dot.style.background = `var(--${color})`;
-  el.replaceChildren(dot, ...parts);
-}
-const bold = (t) => Object.assign(document.createElement('b'), { textContent: t });
 
 function paint() {
   const d = last;
@@ -24,17 +19,16 @@ function paint() {
   body.classList.toggle('err', !!d.error);
   if (d.error) {
     $('v5').textContent = '–';
-    line($('l1'), 'sub', d.error);
-    $('l2').replaceChildren();
+    rows(d.error);
     return;
   }
   root.style.setProperty('--p5', d.five.left);
   root.style.setProperty('--pw', d.week.left);
   $('ring').classList.toggle('low', d.five.left <= 15);
-  $('v5').replaceChildren(String(d.five.left), Object.assign(document.createElement('small'), { textContent: '%' }));
+  $('v5').textContent = d.five.left;
   $('ring').setAttribute('aria-label', `Quedan ${d.five.left}% de las 5 horas y ${d.week.left}% de la semana`);
-  line($('l1'), 'a', `5 h, ${inText(d.five.resetsAt)}`);
-  line($('l2'), 'b', bold(`${d.week.left}%`), ` semana, ${dayText(d.week.resetsAt)}`);
+  if (d.five.resetsAt) rows('Vuelve en', waitText(d.five.resetsAt), 'Semana', `${d.week.left}%`);
+  else rows('5 horas', 'sin usar', 'Semana', `${d.week.left}%`);
 }
 
 anillo.onUsage((d) => { last = d; paint(); });

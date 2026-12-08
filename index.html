@@ -35,17 +35,15 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;user-selec
 .ring .tr{stroke:var(--track)}
 .ring .pie{stroke:var(--a);stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p5))}
 .ring .wk{stroke:var(--b);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--pw))}
-.ring .hole{fill:var(--face);stroke:none}
 .low .pie{stroke:var(--sub)}
-.n{position:relative;font-size:12px;font-weight:700;color:var(--txt);font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1}
-.n small{font-size:8px;font-weight:600;opacity:.65}
+.n{position:relative;font-size:13px;font-weight:650;color:var(--txt);font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1}
 
-.pill{background:var(--face);box-shadow:0 0 0 1px var(--edge) inset,0 4px 12px #0005;border-radius:12px;padding:6px 9px;
-  display:grid;gap:3px;font-size:10.5px;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill{background:var(--face);box-shadow:0 0 0 1px var(--edge) inset,0 2px 8px #0003;border-radius:10px;padding:6px 10px;
+  display:grid;grid-template-columns:auto auto;gap:2px 12px;font-size:10.5px;line-height:1.35;white-space:nowrap;font-variant-numeric:tabular-nums}
+.k{color:var(--sub)}
+.v{color:var(--txt);font-weight:600;text-align:right}
 .err .pill{white-space:normal;max-width:150px}
-.pill span{display:flex;align-items:center;gap:5px}
-.pill b{color:var(--txt);font-weight:600}
-.dot{width:6px;height:6px;border-radius:50%;flex:none}
+.err .k{grid-column:1 / -1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -55,16 +53,15 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;user-selec
   <div class="w" id="w" title="Arrastra para moverlo por el borde. Clic derecho: opciones.">
     <div class="ring" id="ring" role="img" aria-label="Uso de Claude">
       <svg viewBox="0 0 64 64" aria-hidden="true">
-        <circle class="tr" cx="32" cy="32" r="12" stroke-width="24"/>
-        <circle class="pie" cx="32" cy="32" r="12" stroke-width="24" pathLength="100"/>
-        <circle class="hole" cx="32" cy="32" r="13"/>
-        <circle class="wk" cx="32" cy="32" r="29" stroke-width="2" pathLength="100"/>
+        <circle class="tr" cx="32" cy="32" r="19" stroke-width="9"/>
+        <circle class="pie" cx="32" cy="32" r="19" stroke-width="9" pathLength="100"/>
+        <circle class="wk" cx="32" cy="32" r="28.5" stroke-width="1.5" pathLength="100"/>
       </svg>
       <span class="n" id="v5">…</span>
     </div>
     <div class="pill">
-      <span id="l1"></span>
-      <span id="l2"></span>
+      <span class="k" id="k1"></span><span class="v" id="v1"></span>
+      <span class="k" id="k2"></span><span class="v" id="v2"></span>
     </div>
   </div>
 </div>
