@@ -24,7 +24,7 @@ function paint() {
   body.classList.toggle('err', !!d.error);
   if (d.error) {
     $('v5').textContent = '–';
-    line($('l1'), 'low', d.error);
+    line($('l1'), 'sub', d.error);
     $('l2').replaceChildren();
     return;
   }

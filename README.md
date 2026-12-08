@@ -2,7 +2,7 @@
 
 Un anillo pequeño que vive escondido en el borde de tu pantalla y te dice cuánto te queda de Claude:
 
-- **Aro grueso:** lo que queda de tu límite de 5 horas (se pone rojo por debajo del 15%).
+- **Aro grueso:** lo que queda de tu límite de 5 horas (se apaga a gris por debajo del 15%).
 - **Arco fino:** lo que queda de tu límite semanal.
 
 Solo asoma una rayita en el borde. Acerca el ratón y entra deslizándose con la hora en que vuelve cada límite; aléjalo y se esconde.

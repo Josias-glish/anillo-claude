@@ -7,7 +7,7 @@
 <style>
 .t-mono   {--face:#0a0a0af2;--edge:#ffffff1c;--track:#ffffff14;--a:#ffffff;--b:#7d7d85;--txt:#fff;--sub:#8b8b93}
 .t-niebla {--face:#dfe3eaf2;--edge:#00000012;--track:#1f293716;--a:#1f2937;--b:#94a3b8;--txt:#111827;--sub:#64748b}
-:root{--low:#ff5d6c;--p5:0;--pw:0}
+:root{--p5:0;--pw:0}
 html,body{margin:0;height:100%;background:transparent;overflow:hidden;user-select:none;
   font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
 .stage{position:relative;height:100%;display:flex;align-items:center}
@@ -36,7 +36,7 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;user-selec
 .ring .pie{stroke:var(--a);stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p5))}
 .ring .wk{stroke:var(--b);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--pw))}
 .ring .hole{fill:var(--face);stroke:none}
-.low .pie{stroke:var(--low)}
+.low .pie{stroke:var(--sub)}
 .n{position:relative;font-size:12px;font-weight:700;color:var(--txt);font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1}
 .n small{font-size:8px;font-weight:600;opacity:.65}
 
