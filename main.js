@@ -4,7 +4,7 @@ const path = require('path');
 const { fetchUsage } = require('./usage');
 
 // La API limita consultas seguidas (429): cada 5 min basta, el límite de 5 h se mueve despacio.
-const W = 250, H = 84, EVERY_MS = 5 * 60_000;
+const W = 340, H = 116, EVERY_MS = 5 * 60_000;
 const SIDES = { r: 'Borde derecho', l: 'Borde izquierdo' };
 const THEMES = { 't-mono': 'Mono', 't-niebla': 'Niebla' };
 const prefsFile = () => path.join(app.getPath('userData'), 'prefs.json');

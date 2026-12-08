@@ -14,13 +14,13 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;user-selec
 .side-r .stage{justify-content:flex-end}
 
 /* Rayita que asoma en el borde */
-.tab{position:absolute;top:50%;width:5px;height:38px;margin-top:-19px;background:var(--a);box-shadow:0 0 0 1px var(--face);
+.tab{position:absolute;top:50%;width:5px;height:48px;margin-top:-24px;background:var(--a);box-shadow:0 0 0 1px var(--face);
   opacity:.8;transition:opacity .2s}
 .side-r .tab{right:0;border-radius:5px 0 0 5px}
 .side-l .tab{left:0;border-radius:0 5px 5px 0}
 .open .tab{opacity:0}
 
-.w{display:flex;align-items:center;gap:6px;cursor:grab;transition:transform .35s cubic-bezier(.2,.9,.25,1.12)}
+.w{zoom:1.375;display:flex;align-items:center;gap:6px;cursor:grab;transition:transform .35s cubic-bezier(.2,.9,.25,1.12)}
 .w:active{cursor:grabbing}
 .side-r .w{flex-direction:row-reverse;transform:translateX(calc(100% + 8px))}
 .side-l .w{transform:translateX(calc(-100% - 8px))}

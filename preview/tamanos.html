@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tamaños del anillo</title>
+<style>
+.t-mono   {--face:#0a0a0af2;--edge:#ffffff1c;--track:#ffffff14;--a:#ffffff;--b:#7d7d85;--txt:#fff;--sub:#8b8b93}
+.t-niebla {--face:#dfe3eaf2;--edge:#00000012;--track:#1f293716;--a:#1f2937;--b:#94a3b8;--txt:#111827;--sub:#64748b}
+body{margin:0;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;color:var(--foreground,#eee)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.opt{border:1px solid var(--border,#333);border-radius:var(--radius,14px);overflow:hidden}
+.stage{height:150px;display:grid;place-items:center;background:linear-gradient(135deg,#101014,#1d1d24)}
+.t-niebla .stage{background:linear-gradient(135deg,#1b1d24,#2a2d36)}
+.meta{padding:7px 10px;font-size:.85rem}
+.meta b{font-weight:600}
+.meta span{opacity:.6;margin-left:4px}
+.ring{position:relative;width:var(--s);height:var(--s);border-radius:50%;background:var(--face);
+  box-shadow:0 0 0 1px var(--edge) inset,0 4px 12px #0005;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring circle{fill:none}
+.tr{stroke:var(--track)} .pie{stroke:var(--a)} .wk{stroke:var(--b);stroke-linecap:round} .ring .hole{fill:var(--face)}
+.n{position:relative;font-weight:700;color:var(--txt);font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;font-size:calc(var(--s)*.19)}
+.n small{font-size:.65em;font-weight:600;opacity:.65}
+h3{font-size:.95rem;font-weight:600;margin:0 0 8px}
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script>
+const sizes=[[64,'Actual'],[76,'A'],[88,'B'],[100,'C'],[112,'D']];
+const ring=s=>`<div class="ring" style="--s:${s}px"><svg viewBox="0 0 64 64">
+  <circle class="tr" cx="32" cy="32" r="12" stroke-width="24"/>
+  <circle class="pie" cx="32" cy="32" r="12" stroke-width="24" pathLength="100" stroke-dasharray="100" stroke-dashoffset="64"/>
+  <circle class="hole" cx="32" cy="32" r="13"/>
+  <circle class="wk" cx="32" cy="32" r="29" stroke-width="2" pathLength="100" stroke-dasharray="100" stroke-dashoffset="46"/>
+  </svg><span class="n">36<small>%</small></span></div>`;
+out.innerHTML=[['t-mono','Mono'],['t-niebla','Niebla']].map(([t,n])=>`<h3>${n}</h3><div class="row ${t}">${
+  sizes.map(([s,l])=>`<div class="opt"><div class="stage">${ring(s)}</div><div class="meta"><b>${l}</b><span>${s} px</span></div></div>`).join('')}</div>`).join('');
+</script>
+</body>
+</html>
