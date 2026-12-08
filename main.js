@@ -55,12 +55,9 @@ if (!app.requestSingleInstanceLock()) app.exit(0);
 
 app.whenReady().then(() => {
   loadPrefs();
-  // La primera vez que corre ya instalado, se apunta para abrir con Windows (se puede quitar en el menú).
-  if (app.isPackaged && !prefs.autostartSet) {
-    app.setLoginItemSettings({ openAtLogin: true });
-    prefs.autostartSet = true;
-    savePrefs();
-  }
+  // Se re-apunta en cada arranque: al actualizar, el desinstalador borra la entrada de inicio de Windows.
+  // Solo se omite si el usuario lo desmarcó en el menú.
+  if (app.isPackaged && prefs.autostart !== false) app.setLoginItemSettings({ openAtLogin: true });
   win = new BrowserWindow({
     width: W, height: H, frame: false, transparent: true, resizable: false,
     skipTaskbar: true, hasShadow: false, focusable: false,
@@ -89,7 +86,7 @@ app.whenReady().then(() => {
         label, type: 'radio', checked: prefs.side === k, click: () => place(k, prefs.y, d) })) },
       { label: 'Actualizar ahora', click: refresh },
       { label: 'Abrir al iniciar Windows', type: 'checkbox', checked: app.getLoginItemSettings().openAtLogin,
-        click: (i) => app.setLoginItemSettings({ openAtLogin: i.checked }) },
+        click: (i) => { app.setLoginItemSettings({ openAtLogin: i.checked }); prefs.autostart = i.checked; savePrefs(); } },
       { type: 'separator' },
       { label: 'Cerrar', click: () => app.quit() },
     ]).popup({ window: win });
