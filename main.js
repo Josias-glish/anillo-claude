@@ -87,8 +87,6 @@ app.whenReady().then(() => {
       { label: 'Actualizar ahora', click: refresh },
       { label: 'Abrir al iniciar Windows', type: 'checkbox', checked: app.getLoginItemSettings().openAtLogin,
         click: (i) => { app.setLoginItemSettings({ openAtLogin: i.checked }); prefs.autostart = i.checked; savePrefs(); } },
-      { type: 'separator' },
-      { label: 'Cerrar', click: () => app.quit() },
     ]).popup({ window: win });
   });
 });
