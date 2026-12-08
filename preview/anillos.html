@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anillos de Claude</title>
+<style>
+/* Paletas: cada una es solo un juego de variables */
+.t-blobs {--face:#1c1a24ee;--edge:#ffffff14;--track:#ffffff12;--a:#ff9a3c;--a2:#ffc078;--b:#6470ff;--b2:#9aa2ff;--txt:#f3f1fa;--sub:#a29fb5}
+.t-lila  {--face:#2a1d3ccc;--edge:#ffffff22;--track:#ffffff18;--a:#ff7eb6;--a2:#ffb3d4;--b:#a78bfa;--b2:#d4c6ff;--txt:#fbf6ff;--sub:#c7b6dd}
+.t-menta {--face:#0f2421dd;--edge:#9ff5d322;--track:#ffffff12;--a:#5eead4;--a2:#b4f7ea;--b:#38bdf8;--b2:#a5e1fb;--txt:#effffb;--sub:#8fbfb4}
+.t-mono  {--face:#0a0a0aee;--edge:#ffffff1c;--track:#ffffff14;--a:#ffffff;--a2:#ffffff;--b:#7d7d85;--b2:#b4b4bb;--txt:#ffffff;--sub:#8b8b93}
+.t-ocaso {--face:#2b1620dd;--edge:#ffd1a61f;--track:#ffffff14;--a:#ffcc4d;--a2:#ffe6a3;--b:#ff6b8b;--b2:#ffb0c0;--txt:#fff7ef;--sub:#d6aeb3}
+.t-hielo {--face:#f7f8fcf2;--edge:#0f17330f;--track:#0f173312;--a:#3b5bff;--a2:#7f96ff;--b:#14b8c4;--b2:#7ddde4;--txt:#141a33;--sub:#6a7190}
+
+body{margin:0;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;color:var(--foreground,#eee)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{border-radius:var(--radius,14px);overflow:hidden;border:1px solid var(--border,#333)}
+.scene{height:150px;position:relative;padding:14px;display:flex;justify-content:flex-end;align-items:flex-start}
+.card:nth-child(1) .scene{background:linear-gradient(135deg,#0d0d12,#20202b)}
+.card:nth-child(2) .scene{background:radial-gradient(circle at 20% 80%,#6d3fd6,transparent 60%),linear-gradient(135deg,#1a1030,#3b1d4f)}
+.card:nth-child(3) .scene{background:radial-gradient(circle at 80% 90%,#0e7c66,transparent 60%),#06140f}
+.card:nth-child(4) .scene{background:#1b1b1e}
+.card:nth-child(5) .scene{background:linear-gradient(160deg,#ff9966 -20%,#5b2240 60%,#22101c)}
+.card:nth-child(6) .scene{background:linear-gradient(135deg,#dfe6f5,#b9c6e4)}
+.meta{padding:10px 12px}
+.meta h3{margin:0;font-size:.95rem;font-weight:600}
+.meta p{margin:2px 0 0;font-size:.8rem;opacity:.65}
+
+/* El widget: 64 px */
+.w{display:flex;align-items:center;gap:6px;flex-direction:row-reverse}
+.ring{position:relative;width:64px;height:64px;border-radius:50%;background:var(--face);
+  box-shadow:0 0 0 1px var(--edge) inset,0 6px 18px #0006;display:grid;place-items:center;flex:none}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-linecap:round}
+.tr{stroke:var(--track)}
+.n{font-size:17px;font-weight:700;color:var(--txt);font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1}
+.n small{font-size:9px;font-weight:600;opacity:.7;margin-left:1px}
+.pill{background:var(--face);box-shadow:0 0 0 1px var(--edge) inset,0 6px 18px #0005;border-radius:12px;padding:6px 9px;
+  display:grid;gap:3px;font-size:10.5px;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill span{display:flex;align-items:center;gap:5px}
+.pill b{color:var(--txt);font-weight:600}
+.dot{width:6px;height:6px;border-radius:50%}
+</style>
+</head>
+<body>
+<div class="grid" id="grid"></div>
+<script>
+const themes=[
+ ['t-blobs','Blobs','Naranja y azul de tu dock, sobre grafito.',true],
+ ['t-lila','Lila','Rosa y lavanda translúcidos.',false],
+ ['t-menta','Menta','Agua y cielo, fresco y tranquilo.',true],
+ ['t-mono','Mono','Blanco y gris. Lo más discreto.',false],
+ ['t-ocaso','Ocaso','Amarillo miel y rosa coral.',true],
+ ['t-hielo','Hielo','Claro, para fondos blancos.',false],
+];
+const p5=36,pw=54;
+grid.innerHTML=themes.map(([cls,name,desc,pill])=>`
+<div class="card ${cls}">
+  <div class="scene">
+    <div class="w">
+      <div class="ring">
+        <svg viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="a${cls}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--a2)"/><stop offset="1" stop-color="var(--a)"/></linearGradient>
+            <linearGradient id="b${cls}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--b2)"/><stop offset="1" stop-color="var(--b)"/></linearGradient>
+          </defs>
+          <circle class="tr" cx="32" cy="32" r="28" stroke-width="3.5"/>
+          <circle cx="32" cy="32" r="28" stroke-width="3.5" pathLength="100" style="stroke:url(#b${cls});stroke-dasharray:100;stroke-dashoffset:${100-pw}"/>
+          <circle class="tr" cx="32" cy="32" r="21.5" stroke-width="5"/>
+          <circle cx="32" cy="32" r="21.5" stroke-width="5" pathLength="100" style="stroke:url(#a${cls});stroke-dasharray:100;stroke-dashoffset:${100-p5}"/>
+        </svg>
+        <span class="n">${p5}<small>%</small></span>
+      </div>
+      ${pill?`<div class="pill">
+        <span><i class="dot" style="background:var(--a)"></i>5 h, vuelve en 1h 12m</span>
+        <span><i class="dot" style="background:var(--b)"></i><b>${pw}%</b> semana, sáb 21:00</span>
+      </div>`:''}
+    </div>
+  </div>
+  <div class="meta"><h3>${name}</h3><p>${desc}</p></div>
+</div>`).join('');
+</script>
+</body>
+</html>

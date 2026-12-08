@@ -1,0 +1,44 @@
+{
+  "name": "anillo-claude",
+  "productName": "Anillo Claude",
+  "version": "0.1.0",
+  "description": "Anillo flotante con tu uso de Claude (5 horas y semana)",
+  "author": "Josias",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node test.js",
+    "dist": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.josias.anilloclaude",
+    "productName": "Anillo Claude",
+    "files": [
+      "main.js",
+      "preload.js",
+      "usage.js",
+      "render.js",
+      "index.html"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": false,
+      "shortcutName": "Anillo Claude"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}

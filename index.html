@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Anillo de Claude</title>
+<style>
+.t-mono   {--face:#0a0a0af2;--edge:#ffffff1c;--track:#ffffff14;--a:#ffffff;--b:#7d7d85;--txt:#fff;--sub:#8b8b93}
+.t-niebla {--face:#dfe3eaf2;--edge:#00000012;--track:#1f293716;--a:#1f2937;--b:#94a3b8;--txt:#111827;--sub:#64748b}
+:root{--low:#ff5d6c;--p5:0;--pw:0}
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;user-select:none;
+  font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+.stage{position:relative;height:100%;display:flex;align-items:center}
+.side-r .stage{justify-content:flex-end}
+
+/* Rayita que asoma en el borde */
+.tab{position:absolute;top:50%;width:5px;height:38px;margin-top:-19px;background:var(--a);box-shadow:0 0 0 1px var(--face);
+  opacity:.8;transition:opacity .2s}
+.side-r .tab{right:0;border-radius:5px 0 0 5px}
+.side-l .tab{left:0;border-radius:0 5px 5px 0}
+.open .tab{opacity:0}
+
+.w{display:flex;align-items:center;gap:6px;cursor:grab;transition:transform .35s cubic-bezier(.2,.9,.25,1.12)}
+.w:active{cursor:grabbing}
+.side-r .w{flex-direction:row-reverse;transform:translateX(calc(100% + 8px))}
+.side-l .w{transform:translateX(calc(-100% - 8px))}
+.side-r.open .w{transform:translateX(-10px)}
+.side-l.open .w{transform:translateX(10px)}
+
+/* Disco */
+.ring{position:relative;width:64px;height:64px;border-radius:50%;background:var(--face);
+  box-shadow:0 0 0 1px var(--edge) inset,0 4px 12px #0005;display:grid;place-items:center;flex:none}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-linecap:butt;transition:stroke-dashoffset .6s ease}
+.ring .tr{stroke:var(--track)}
+.ring .pie{stroke:var(--a);stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p5))}
+.ring .wk{stroke:var(--b);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--pw))}
+.ring .hole{fill:var(--face);stroke:none}
+.low .pie{stroke:var(--low)}
+.n{position:relative;font-size:12px;font-weight:700;color:var(--txt);font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1}
+.n small{font-size:8px;font-weight:600;opacity:.65}
+
+.pill{background:var(--face);box-shadow:0 0 0 1px var(--edge) inset,0 4px 12px #0005;border-radius:12px;padding:6px 9px;
+  display:grid;gap:3px;font-size:10.5px;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.err .pill{white-space:normal;max-width:150px}
+.pill span{display:flex;align-items:center;gap:5px}
+.pill b{color:var(--txt);font-weight:600}
+.dot{width:6px;height:6px;border-radius:50%;flex:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="t-mono side-r">
+<div class="stage">
+  <span class="tab" id="tab"></span>
+  <div class="w" id="w" title="Arrastra para moverlo por el borde. Clic derecho: opciones.">
+    <div class="ring" id="ring" role="img" aria-label="Uso de Claude">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle class="tr" cx="32" cy="32" r="12" stroke-width="24"/>
+        <circle class="pie" cx="32" cy="32" r="12" stroke-width="24" pathLength="100"/>
+        <circle class="hole" cx="32" cy="32" r="13"/>
+        <circle class="wk" cx="32" cy="32" r="29" stroke-width="2" pathLength="100"/>
+      </svg>
+      <span class="n" id="v5">…</span>
+    </div>
+    <div class="pill">
+      <span id="l1"></span>
+      <span id="l2"></span>
+    </div>
+  </div>
+</div>
+<script src="render.js"></script>
+</body>
+</html>

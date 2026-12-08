@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estilos de anillo</title>
+<style>
+body{margin:0;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;color:var(--foreground,#eee)}
+h2{font-size:1rem;margin:0 0 4px;font-weight:600}
+.hint{font-size:.82rem;opacity:.65;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chips button{font:inherit;font-size:.82rem;color:inherit;background:transparent;border:1px solid var(--border,#333);border-radius:999px;
+  padding:4px 10px 4px 5px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--foreground,#eee)}
+.chips i{width:16px;height:16px;border-radius:50%;background:conic-gradient(var(--a) 0 50%,var(--b) 0);box-shadow:0 0 0 3px var(--face)}
+.chips button:focus-visible{outline:2px solid var(--ring,#888);outline-offset:2px}
+
+/* Paletas */
+.p-mono      {--face:#0a0a0a;--edge:#ffffff1c;--track:#ffffff14;--a:#ffffff;--b:#7d7d85;--txt:#fff;--sub:#8b8b93}
+.p-hielo     {--face:#f7f8fc;--edge:#0f17330f;--track:#0f173314;--a:#3b5bff;--b:#14b8c4;--txt:#141a33;--sub:#6a7190}
+.p-grafito   {--face:#2a2a2e;--edge:#ffffff14;--track:#ffffff12;--a:#ececee;--b:#8a8a92;--txt:#f4f4f5;--sub:#9a9aa2}
+.p-perla     {--face:#fbfaf8;--edge:#0000000f;--track:#00000010;--a:#161616;--b:#b9b6ae;--txt:#111;--sub:#77746d}
+.p-tinta     {--face:#07080b;--edge:#9ecbff1f;--track:#ffffff10;--a:#9ecbff;--b:#4b5563;--txt:#e8f2ff;--sub:#7c8594}
+.p-escarcha  {--face:#eef7f6;--edge:#0f9b8e18;--track:#0f9b8e18;--a:#0f9b8e;--b:#8fcfc8;--txt:#0d2b28;--sub:#5d817c}
+.p-medianoche{--face:#0c1124;--edge:#c7d2fe1c;--track:#ffffff10;--a:#c7d2fe;--b:#6366f1;--txt:#eef1ff;--sub:#8b93b8}
+.p-niebla    {--face:#dfe3ea;--edge:#00000010;--track:#1f293714;--a:#1f2937;--b:#94a3b8;--txt:#111827;--sub:#64748b}
+
+/* Demo del borde */
+.edge{position:relative;height:120px;border-radius:var(--radius,14px);overflow:hidden;border:1px solid var(--border,#333);
+  background:linear-gradient(135deg,#101014,#1d1d24);margin-bottom:18px}
+.edge.light{background:linear-gradient(135deg,#e7ebf3,#c8d1e4)}
+.edge .zone{position:absolute;right:0;top:20px;height:80px;width:150px;display:flex;justify-content:flex-end;align-items:center;outline:none}
+.edge .slide{display:flex;align-items:center;gap:6px;flex-direction:row-reverse;transform:translateX(calc(100% + 4px));
+  transition:transform .35s cubic-bezier(.2,.9,.25,1.15)}
+.edge .zone:hover .slide,.edge .zone:focus-visible .slide{transform:translateX(-10px)}
+.edge .tab{position:absolute;right:0;width:4px;height:34px;border-radius:4px 0 0 4px;background:var(--a);opacity:.75;transition:opacity .2s}
+.edge .zone:hover .tab,.edge .zone:focus-visible .tab{opacity:0}
+.edge .lbl{position:absolute;left:16px;bottom:12px;font-size:.8rem;color:#fff9}
+.edge.light .lbl{color:#0009}
+
+/* Estilos */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{border-radius:var(--radius,14px);border:1px solid var(--border,#333);overflow:hidden;cursor:pointer}
+.card[aria-pressed=true]{border-color:var(--foreground,#eee)}
+.stage{height:110px;display:grid;place-items:center;background:linear-gradient(135deg,#101014,#1d1d24)}
+.light .stage{background:linear-gradient(135deg,#e7ebf3,#c8d1e4)}
+.meta{padding:8px 10px}
+.meta h3{margin:0;font-size:.9rem;font-weight:600}
+.meta p{margin:1px 0 0;font-size:.76rem;opacity:.65}
+
+.w{position:relative;width:64px;height:64px;border-radius:50%;background:var(--face);
+  box-shadow:0 0 0 1px var(--edge) inset,0 6px 16px #0005;display:grid;place-items:center;flex:none}
+.w.twin{width:auto;height:auto;border-radius:20px;padding:8px 10px;display:flex;gap:8px}
+.w svg{position:absolute;inset:0}
+.w circle,.w line{fill:none;stroke-linecap:round}
+.n{position:relative;font-size:16px;font-weight:700;color:var(--txt);font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;text-align:center}
+.n small{font-size:9px;font-weight:600;opacity:.65}
+.n em{display:block;font-style:normal;font-size:8.5px;font-weight:500;color:var(--sub);margin-top:2px}
+.mini{position:relative;width:40px;height:40px;display:grid;place-items:center}
+.mini .n{font-size:12px}
+.pill{background:var(--face);box-shadow:0 0 0 1px var(--edge) inset,0 6px 16px #0005;border-radius:12px;padding:6px 9px;
+  display:grid;gap:3px;font-size:10.5px;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill b{color:var(--txt);font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="p-mono">
+<h2>Color</h2>
+<div class="chips" id="chips"></div>
+
+<h2>Así aparece</h2>
+<p class="hint">Escondido en el borde, solo asoma una rayita. Pasa el ratón por el borde derecho.</p>
+<div class="edge" id="edge">
+  <div class="zone" tabindex="0" aria-label="Uso de Claude">
+    <span class="tab"></span>
+    <div class="slide"><div id="demo"></div>
+      <div class="pill"><span>5 h, vuelve en 1h 12m</span><span><b>54%</b> semana, sáb 21:00</span></div>
+    </div>
+  </div>
+  <span class="lbl">tu pantalla</span>
+</div>
+
+<h2>Estilos de anillo</h2>
+<p class="hint">Todos marcan lo mismo: 36% de las 5 horas y 54% de la semana. Toca uno para probarlo en el borde.</p>
+<div class="grid" id="grid"></div>
+
+<script>
+const P5=36, PW=54;
+const palettes=[['p-mono','Mono',0],['p-hielo','Hielo',1],['p-grafito','Grafito',0],['p-perla','Perla',1],
+  ['p-tinta','Tinta',0],['p-escarcha','Escarcha',1],['p-medianoche','Medianoche',0],['p-niebla','Niebla',1]];
+
+const C=(r,w,color,dash,rot=-90,extra='')=>`<circle cx="32" cy="32" r="${r}" stroke-width="${w}" pathLength="100"
+  style="stroke:${color};${dash?`stroke-dasharray:${dash}`:''}" transform="rotate(${rot} 32 32)" ${extra}/>`;
+const num=(p,label='')=>`<span class="n">${p}<small>%</small>${label?`<em>${label}</em>`:''}</span>`;
+const pt=(r,p)=>[32+r*Math.cos(p/100*2*Math.PI-Math.PI/2),32+r*Math.sin(p/100*2*Math.PI-Math.PI/2)];
+
+const styles={
+  doble:['Doble','5 h dentro, semana fuera.',()=>`<div class="w"><svg viewBox="0 0 64 64">
+    ${C(28,3,'var(--track)')}${C(28,3,'var(--b)',`${PW} 100`)}
+    ${C(21.5,5,'var(--track)')}${C(21.5,5,'var(--a)',`${P5} 100`)}</svg>${num(P5)}</div>`],
+  arco:['Arco','Velocímetro abierto abajo.',()=>`<div class="w"><svg viewBox="0 0 64 64">
+    ${C(26,5,'var(--track)','75 100',135)}${C(26,5,'var(--a)',`${.75*P5} 100`,135)}
+    ${C(19.5,2,'var(--track)','75 100',135)}${C(19.5,2,'var(--b)',`${.75*PW} 100`,135)}</svg>${num(P5,'5 h')}</div>`],
+  reloj:['Reloj','Marcas de reloj; la semana en el filo.',()=>{
+    let t='';for(let i=0;i<30;i++){const a=i/30*2*Math.PI-Math.PI/2,on=i<Math.round(P5/100*30);
+      t+=`<line x1="${32+19*Math.cos(a)}" y1="${32+19*Math.sin(a)}" x2="${32+24.5*Math.cos(a)}" y2="${32+24.5*Math.sin(a)}"
+        stroke-width="2" style="stroke:${on?'var(--a)':'var(--track)'}"/>`;}
+    return `<div class="w"><svg viewBox="0 0 64 64">${t}${C(29.5,1.5,'var(--b)',`${PW} 100`)}</svg>${num(P5)}</div>`;}],
+  fino:['Fino','Una línea finísima y un punto para la semana.',()=>{const [x,y]=pt(27,PW);
+    return `<div class="w"><svg viewBox="0 0 64 64">${C(27,1.5,'var(--track)')}${C(27,1.5,'var(--a)',`${P5} 100`)}
+    <circle cx="${x}" cy="${y}" r="3" style="fill:var(--b);stroke:none"/></svg>${num(P5,`sem ${PW}%`)}</div>`;}],
+  disco:['Disco','Aro grueso, se lee de lejos.',()=>`<div class="w"><svg viewBox="0 0 64 64">
+    ${C(12,24,'var(--track)')}${C(12,24,'var(--a)',`${P5} 100`)}
+    <circle cx="32" cy="32" r="13" style="fill:var(--face);stroke:none"/>
+    ${C(29,2,'var(--b)',`${PW} 100`)}</svg>
+    <span class="n" style="font-size:12px">${P5}<small>%</small></span></div>`],
+  gemelos:['Gemelos','Dos aros chicos, uno por límite.',()=>{
+    const m=(p,c,l)=>`<div class="mini"><svg viewBox="0 0 64 64">${C(26,6,'var(--track)')}${C(26,6,c,`${p} 100`)}</svg>
+      <span class="n">${p}<em>${l}</em></span></div>`;
+    return `<div class="w twin">${m(P5,'var(--a)','5 h')}${m(PW,'var(--b)','sem')}</div>`;}],
+};
+
+chips.innerHTML=palettes.map(([c,n],i)=>`<button class="${c}" data-p="${c}" aria-pressed="${i===0}"><i></i>${n}</button>`).join('');
+grid.innerHTML=Object.entries(styles).map(([k,[n,d,f]],i)=>`<div class="card" role="button" tabindex="0" aria-pressed="${i===0}" data-s="${k}">
+  <div class="stage">${f()}</div><div class="meta"><h3>${n}</h3><p>${d}</p></div></div>`).join('');
+demo.innerHTML=styles.doble[2]();
+
+chips.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.body.className=b.dataset.p;
+  const light=palettes.find(p=>p[0]===b.dataset.p)[2];
+  document.querySelectorAll('.card,.edge').forEach(el=>el.classList.toggle('light',!!light));};
+const pick=c=>{grid.querySelectorAll('.card').forEach(x=>x.setAttribute('aria-pressed',x===c));demo.innerHTML=styles[c.dataset.s][2]();};
+grid.onclick=e=>{const c=e.target.closest('.card');if(c)pick(c);};
+grid.onkeydown=e=>{const c=e.target.closest('.card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(c);}};
+</script>
+</body>
+</html>
