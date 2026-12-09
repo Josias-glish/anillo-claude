@@ -1,7 +1,7 @@
 {
   "name": "anillo-claude",
   "productName": "Anillo Claude",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Anillo flotante con tu uso de Claude (5 horas y semana)",
   "author": "Josias",
   "main": "main.js",
@@ -33,7 +33,7 @@
       "oneClick": true,
       "perMachine": false,
       "runAfterFinish": true,
-      "createDesktopShortcut": false,
+      "createDesktopShortcut": true,
       "shortcutName": "Anillo Claude"
     }
   },

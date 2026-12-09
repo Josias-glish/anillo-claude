@@ -22,13 +22,15 @@ function paint() {
     rows(d.error);
     return;
   }
-  root.style.setProperty('--p5', d.five.left);
-  root.style.setProperty('--pw', d.week.left);
+  // Se muestra lo usado (no lo que queda): los arcos se llenan al gastar.
+  const u5 = 100 - d.five.left, uw = 100 - d.week.left;
+  root.style.setProperty('--p5', u5);
+  root.style.setProperty('--pw', uw);
   $('ring').classList.toggle('low', d.five.left <= 15);
-  $('v5').textContent = d.five.left;
-  $('ring').setAttribute('aria-label', `Quedan ${d.five.left}% de las 5 horas y ${d.week.left}% de la semana`);
-  if (d.five.resetsAt) rows('Vuelve en', waitText(d.five.resetsAt), 'Semana', `${d.week.left}%`);
-  else rows('5 horas', 'sin usar', 'Semana', `${d.week.left}%`);
+  $('v5').textContent = u5;
+  $('ring').setAttribute('aria-label', `Usado: ${u5}% de las 5 horas y ${uw}% de la semana`);
+  if (d.five.resetsAt) rows('Vuelve en', waitText(d.five.resetsAt), 'Semana usada', `${uw}%`);
+  else rows('5 horas', 'sin usar', 'Semana usada', `${uw}%`);
 }
 
 anillo.onUsage((d) => { last = d; paint(); });
