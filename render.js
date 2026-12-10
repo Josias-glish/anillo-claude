@@ -45,7 +45,7 @@ let closeTimer = null, drag = null;
 const open = () => { clearTimeout(closeTimer); body.classList.add('open'); anillo.hover(true); };
 const close = () => {
   if (drag) return;
-  closeTimer = setTimeout(() => { body.classList.remove('open'); anillo.hover(false); }, 450);
+  closeTimer = setTimeout(() => { body.classList.remove('open'); anillo.hover(false); }, 3000);
 };
 $('tab').addEventListener('mouseenter', open);
 w.addEventListener('mouseenter', () => { if (body.classList.contains('open')) open(); });

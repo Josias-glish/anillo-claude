@@ -64,6 +64,9 @@ app.whenReady().then(() => {
     webPreferences: { preload: path.join(__dirname, 'preload.js') },
   });
   win.setAlwaysOnTop(true, 'screen-saver');
+  // Windows le quita el "siempre delante" cuando otra ventana se pone encima (navegador, barra de tareas):
+  // se vuelve a subir cada 2 s.
+  setInterval(() => { if (!win.isDestroyed()) { win.setAlwaysOnTop(true, 'screen-saver'); win.moveTop(); } }, 2000);
   win.setIgnoreMouseEvents(true, { forward: true });
   win.webContents.once('did-finish-load', () => {
     const d = screen.getAllDisplays().find((x) => x.id === prefs.display) || screen.getPrimaryDisplay();
